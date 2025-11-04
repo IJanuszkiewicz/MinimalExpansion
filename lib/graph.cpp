@@ -48,11 +48,7 @@ std::vector<int> Multigraph::get_neighbors(int vertex) const {
         return std::vector<int>();
     }
     
-    auto it = adjacency_list_.find(vertex);
-    if (it != adjacency_list_.end()) {
-        return it->second;
-    }
-    return std::vector<int>();
+    return adjacency_list_.at(vertex);
 }
 
 int Multigraph::edge_count(int from, int to) const {
@@ -60,12 +56,8 @@ int Multigraph::edge_count(int from, int to) const {
         return 0;
     }
     
-    auto it = adjacency_list_.find(from);
-    if (it == adjacency_list_.end()) {
-        return 0;
-    }
-    
-    return std::count(it->second.begin(), it->second.end(), to);
+    const auto& neighbors = adjacency_list_.at(from);
+    return std::count(neighbors.begin(), neighbors.end(), to);
 }
 
 void Multigraph::clear() {
